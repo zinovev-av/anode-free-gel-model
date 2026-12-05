@@ -62,6 +62,7 @@ class Params:
     N_cat: int = 16
     N_r: int = 10
     steps_per_hour_at_1C: int = 240
+    alpha_D: float = 1.0          # D_gel = D_ref * (sigma_gel / sigma_ref) ** alpha_D
     extra: dict = field(default_factory=dict)
 
     # ----------------------------------------------------------- derived
@@ -86,7 +87,7 @@ class Params:
 
     @property
     def D_gel(self) -> float:
-        return self.D_ref * self.sigma_gel / self.sigma_ref
+        return self.D_ref * (self.sigma_gel / self.sigma_ref) ** self.alpha_D
 
     @property
     def a_s(self) -> float:
