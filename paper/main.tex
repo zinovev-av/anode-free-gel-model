@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[margin=1.8cm,columnsep=0.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx,amsmath,amssymb,booktabs,siunitx,hyperref,authblk}
+\usepackage[font=small,labelfont=bf]{caption}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\sisetup{range-phrase=--,range-units=single}
+\title{\textbf{How conductive must an in-situ gel electrolyte be? Salt depletion in the cathode pores sets the limit in anode-free lithium-metal cells}}
+\author{Aleksandr Zinovev}
+\affil{Independent research project. Code: \url{https://github.com/zinovev-av/anode-free-gel-model}}
+\date{December 2026 --- preprint, not peer reviewed}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In-situ polymerised gel electrolytes fill both the space between the electrodes and the pores of the cathode. I wrote a pseudo-two-dimensional (Doyle--Fuller--Newman type) model of an anode-free Cu\,|\,gel\,|\,NMC811 cell from scratch, checked it against analytical solutions (spherical diffusion, the porous-electrode resistance of Euler--Tobias/Newman, Sand's time; errors 0.005--3\%), and used 374 simulations to map the capacity against gel conductivity, gel thickness and current. For a \SI{2}{mAh/cm^2} cathode at 1C the capacity stays within 10\% of an electrolyte-unlimited cell above \SI{0.31}{mS/cm} (\SI{5}{\micro m} gel), \SI{0.50}{mS/cm} (\SI{20}{\micro m}) and \SI{1.5}{mS/cm} (\SI{160}{\micro m}). Below this the salt in the cathode pores is exhausted; ohmic losses alone would allow a twelve times less conductive gel. Keeping liquid electrolyte in the cathode pores lowers the requirement five-fold, a transference number of 0.6 halves it, and the requirement grows in proportion to the current. A one-line salt-depletion estimate reproduces the half-capacity conductivity within a factor of two. Published in-situ gels (median \SI{1.4}{mS/cm}; \SI{0.57}{mS/cm} for succinonitrile-based) are just sufficient for 1C; my early laboratory gels (\SI{19}{\micro S/cm}) suffice only for thin cathodes at slow rates, my later ones (0.2--\SI{0.5}{mS/cm}) up to about C/5.
+\end{abstract}
+
+\section{Introduction}
+Anode-free cells plate all of their lithium from the cathode onto copper, so every lithium ion crosses the electrolyte twice per cycle and none is in reserve. Gel electrolytes formed in situ are attractive here because they wet the cathode completely and restrain lithium deposition, but they conduct one to two orders of magnitude less than liquids. I ask how conductive such a gel must be, and whether the gel layer on copper or the gel inside the cathode sets the requirement.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{../figures/fig6_what_limits.png}\hfill
+\includegraphics[width=0.36\textwidth]{../figures/fig3_scenarios.png}
+\caption{Left: 1C discharge curves and salt profiles at the end of discharge for four gel conductivities (\SI{20}{\micro m} gel). Right: sensitivity of the 1C capacity to the transference number, the electrolyte in the cathode pores, the cathode loading and the kinetics.}\label{fig:lim}
+\end{figure*}
+
+\section{Model}
+\textbf{Geometry.} Cu with plated lithium (planar Butler--Volmer electrode, $i_0=\SI{10}{A/m^2}$), a gel layer of thickness $L_g$, and a porous NMC811 cathode ($\varepsilon=0.335$, particle radius \SI{5.22}{\micro m}, $D_s=4\times10^{-15}$\,m$^2$/s, open-circuit potential and other properties from Chen et al.\ \cite{chen}); thickness set by the areal capacity (\SI{25.8}{\micro m} for \SI{2}{mAh/cm^2} between $x=0.261$ at \SI{4.3}{V} and $x=0.95$).
+
+\textbf{Equations.} Concentrated-solution theory for a binary salt \cite{dfn}: $\varepsilon\partial_t c=\partial_x(D_\mathrm{eff}\partial_x c)-(1-t_+)a j$ in the cathode and the gel ($\varepsilon=1$); Ohm's law with the diffusion potential $i_e=-\kappa_\mathrm{eff}\partial_x\phi_e+\tfrac{2RT}{F}(1-t_+)\kappa_\mathrm{eff}\partial_x\ln c$; $i_s=-\sigma_s\partial_x\phi_s$; Butler--Volmer kinetics with $i_0\propto\sqrt{c\,c_s(c_\mathrm{max}-c_s)}$; Fick's law in spherical particles. Bruggeman exponent 1.5 in the cathode.
+
+\textbf{Gel.} A gel is described by its conductivity $\sigma_g$ and transference number $t_+$; its salt diffusivity is assumed to scale with conductivity, $D_g=D_\mathrm{ref}\sigma_g/\sigma_\mathrm{ref}$, with the 1\,M LiPF$_6$ reference of Nyman et al.\ \cite{nyman}. The same gel fills the cathode pores unless stated.
+
+\textbf{Numerics.} Finite volumes (8 gel, 16 cathode cells, 10 shells), a Newton solve of the current distribution at each step and implicit Euler for transport, with step rejection near salt depletion. Capacities are given relative to the same cell with a \SI{10}{mS/cm} electrolyte, which removes the solid-diffusion limit of NMC811 (94\% of nominal at 1C).
+
+\begin{table}[t]
+\centering\small
+\caption{Checks of the solver.}\label{tab:val}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+check & error & reference \\
+\midrule
+sphere, constant flux & 0.04\% (40 shells) & series solution \cite{crank}\\
+$R(t{=}0)$, $\sigma_g=$ 0.05/0.5/\SI{5}{mS/cm} & 2.8/0.7/0.09\% & Euler--Tobias, Newman \cite{newman}\\
+Sand time, \SI{600}{\micro m} gel & 0.005\% & Sand \cite{sand}\\
+steady gradient in gel & $<1$\% & $(1-t_+)I/FD$\\
+Li conservation & $2\times10^{-14}$ & $\int I\,dt/F$\\
+1C capacity, grid $\times$1/2/4 & 0.944/0.946/0.946 & convergence\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Results}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{../figures/fig1_map_1C.png}
+\caption{Relative 1C discharge capacity vs.\ gel conductivity and gel thickness (\SI{2}{mAh/cm^2}, gel also in the cathode). White lines: 50, 80, 90\%. Dash-dot: salt-depletion estimate, Eq.~(\ref{eq:est}). Dashed: my best laboratory gel, median succinonitrile and carbonate gels from the literature; shaded: 0.2--\SI{0.5}{mS/cm}, my later gel in a polyimide separator (from my conference talk, no raw data).}\label{fig:map}
+\end{figure}
+
+\textbf{Requirement.} At 1C the capacity is within 10\% of the unlimited cell above $\sigma_{90}=0.31$, 0.50 and \SI{1.5}{mS/cm} for 5, 20 and \SI{160}{\micro m} gels, and halves at 0.16--\SI{0.84}{mS/cm} (Fig.~\ref{fig:map}). $\sigma_{90}$ grows nearly in proportion to the current: 0.05, 0.10, 0.27, 0.50 and \SI{0.97}{mS/cm} at C/10 to 2C.
+
+\textbf{Mechanism.} Below $\sigma_{90}$ the salt in the back of the cathode falls to zero before the end of discharge (Fig.~\ref{fig:lim}). With the salt diffusivity held at its liquid value the requirement drops to \SI{0.04}{mS/cm}, so the ohmic drop is not the limit. Balancing the steady salt drop across gel and cathode against $2c_0$ gives
+\begin{equation}
+\sigma^*=\frac{(1-t_+)\,I\,\sigma_\mathrm{ref}}{2Fc_0D_\mathrm{ref}}\left(L_g+\frac{L_c}{2\varepsilon^{1.5}}\right),\label{eq:est}
+\end{equation}
+which matches the half-capacity conductivity within a factor of 2 for thin gels and within $\sim$10\% for 80--\SI{160}{\micro m}. The cathode term ($L_c/2\varepsilon^{1.5}\approx\SI{67}{\micro m}$) dominates for any gel layer thinner than that.
+
+
+
+\textbf{What helps.} Leaving liquid in the cathode pores lowers $\sigma_{90}$ to \SI{0.09}{mS/cm}; $t_+=0.6$ to \SI{0.27}{mS/cm}; a \SI{1}{mAh/cm^2} cathode to \SI{0.16}{mS/cm}, while \SI{3}{mAh/cm^2} raises it to \SI{0.95}{mS/cm}. Ten-fold slower cathode or lithium kinetics change $\sigma_{90}$ by less than 2\%.
+
+\textbf{Charging.} Plating at 1C needs 0.48--\SI{1.7}{mS/cm} to accept 90\% of the charge; salt exhaustion at the copper surface (Sand's limit) occurs only for \SI{5}{\micro m} gels, because the cathode pores deplete first.
+
+\section{Discussion}
+Published in-situ gels (median \SI{1.4}{mS/cm} for carbonate, \SI{0.57}{mS/cm} for succinonitrile-based gels; companion database) are just sufficient for 1C at \SI{2}{mAh/cm^2}. Two design rules follow: the gel inside the cathode, not the gel layer, sets the requirement, so a cathode filled with liquid and a thin gel on copper relaxes it five-fold; and a higher transference number is worth a factor of two. For my early laboratory gels (\SI{19}{\micro S/cm}, \SI{25}{\micro m}) the model gives 98--100\% of the capacity with a \SI{1}{mAh/cm^2} cathode at C/10--C/20 but 26--66\% at \SI{2}{mAh/cm^2}. My autumn gels (0.2--\SI{0.6}{mS/cm} on PVDF-HFP/SN/LiTFSI membranes) give full capacity up to C/5 at \SI{2}{mAh/cm^2} and 29--90\% at 1C: their conductivity does not limit slow cycling but does near 1C. For my pouch cells (GPE24: \SI{2.05}{mAh/cm^2}, C/10, liquid-wetted cathode, gel in a polyimide separator) the model gives 100\% for any gel above \SI{0.02}{mS/cm}, while the cells delivered 37--83\% on the first discharge; the loss therefore comes from processes the model omits (side reactions during charge, uneven gel, clamping pressure), not from ion transport.
+
+\textbf{Limits.} The main results are conditional on $D\propto\sigma$: with the salt diffusivity at its liquid value the requirement falls twelve-fold. One cathode data set, whose OCP extension above $x=0.95$ sets the end of slow discharges; planar lithium without lithium inventory, interphase growth or dead lithium, so first-cycle loss and cycle life are outside the model; isothermal.
+
+\begin{thebibliography}{9}\small
+\bibitem{dfn} M. Doyle, T.\,F. Fuller, J. Newman, J. Electrochem. Soc. \textbf{140}, 1526 (1993).
+\bibitem{chen} C.-H. Chen et al., J. Electrochem. Soc. \textbf{167}, 080534 (2020).
+\bibitem{nyman} A. Nyman, M. Behm, G. Lindbergh, Electrochim. Acta \textbf{53}, 6356 (2008).
+\bibitem{newman} J. Newman, C.\,W. Tobias, J. Electrochem. Soc. \textbf{109}, 1183 (1962); J. Euler, W. Nonnenmacher, Electrochim. Acta \textbf{2}, 268 (1960).
+\bibitem{sand} H.\,J.\,S. Sand, Philos. Mag. \textbf{1}, 45 (1901).
+\bibitem{crank} J. Crank, \emph{The Mathematics of Diffusion}, 2nd ed. (1975).
+\end{thebibliography}
+\end{document}
