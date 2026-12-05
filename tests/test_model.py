@@ -125,3 +125,11 @@ def test_convergence_1C():
 def test_liquid_cell_slow_discharge_full():
     r = run_cc(Params(sigma_gel=0.949), 0.1)
     assert r.retention > 0.98 and r.stop_reason in ("voltage", "particles full")
+
+
+def test_diffusivity_exponent():
+    from afree import Params
+    p = Params(sigma_gel=Params().sigma_ref / 100)
+    assert np.isclose(p.D_gel, p.D_ref / 100)
+    assert np.isclose(p.with_(alpha_D=0.5).D_gel, p.D_ref / 10)
+    assert np.isclose(p.with_(alpha_D=0.0).D_gel, p.D_ref)
