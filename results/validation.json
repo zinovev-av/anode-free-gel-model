@@ -1,0 +1,64 @@
+{
+  "sphere_max_rel_err": 0.0003826801696527049,
+  "sphere_max_rel_err_Nr10": 0.039314750145675204,
+  "newman_resistance": [
+    {
+      "sigma_gel_S_cm": 5e-05,
+      "R_num_ohm_cm2": 115.15394239047794,
+      "R_analytic_ohm_cm2": 111.97234907017413,
+      "rel_err": 0.028414098183381586
+    },
+    {
+      "sigma_gel_S_cm": 0.0005,
+      "R_num_ohm_cm2": 45.64333040502078,
+      "R_analytic_ohm_cm2": 45.32859852426458,
+      "rel_err": 0.00694334020911147
+    },
+    {
+      "sigma_gel_S_cm": 0.005,
+      "R_num_ohm_cm2": 35.1579381305811,
+      "R_analytic_ohm_cm2": 35.12641673331215,
+      "rel_err": 0.0008973701333747641
+    }
+  ],
+  "sand_time_s": {
+    "analytic": 155.64533387047294,
+    "numerical": 155.6379755816366,
+    "rel_err": -4.727600020737466e-05,
+    "time_step_s": 0.07782266693523647
+  },
+  "convergence_1C_sigma_1e-3": [
+    {
+      "N_cat": 8,
+      "N_gel": 4,
+      "N_r": 6,
+      "steps_per_hour": 120,
+      "retention": 0.9405669410541422
+    },
+    {
+      "N_cat": 16,
+      "N_gel": 8,
+      "N_r": 10,
+      "steps_per_hour": 240,
+      "retention": 0.9442868994404838
+    },
+    {
+      "N_cat": 32,
+      "N_gel": 16,
+      "N_r": 20,
+      "steps_per_hour": 480,
+      "retention": 0.9458633162826866
+    },
+    {
+      "N_cat": 64,
+      "N_gel": 32,
+      "N_r": 40,
+      "steps_per_hour": 960,
+      "retention": 0.9462620673911354
+    }
+  ],
+  "conservation": {
+    "solid_rel_err": 1.6653345369377348e-14,
+    "salt_rel_change": 3.5915714846623814e-13
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "loading_mAh_cm2": 2.0533333333333332,
+  "c_rate": 0.1,
+  "L_gel_um": 40.0,
+  "lab_first_discharge": {
+    "PIS-4": 0.827922077922078,
+    "PIS-2": 0.487012987012987,
+    "PIS-1": 0.36796536796536794
+  },
+  "model": [
+    {
+      "sigma_S_cm": 1e-05,
+      "gel_in_cathode": true,
+      "rel_to_unlimited": 0.025644816796623792,
+      "stop": "voltage"
+    },
+    {
+      "sigma_S_cm": 1e-05,
+      "gel_in_cathode": false,
+      "rel_to_unlimited": 0.04177550620487968,
+      "stop": "voltage"
+    },
+    {
+      "sigma_S_cm": 2e-05,
+      "gel_in_cathode": true,
+      "rel_to_unlimited": 0.12974371741096305,
+      "stop": "voltage"
+    },
+    {
+      "sigma_S_cm": 2e-05,
+      "gel_in_cathode": false,
+      "rel_to_unlimited": 1.0,
+      "stop": "particles full"
+    },
+    {
+      "sigma_S_cm": 3.4e-05,
+      "gel_in_cathode": true,
+      "rel_to_unlimited": 0.3986956700579051,
+      "stop": "salt depleted in the cell (no solution at this current)"
+    },
+    {
+      "sigma_S_cm": 3.4e-05,
+      "gel_in_cathode": false,
+      "rel_to_unlimited": 1.0000009214814178,
+      "stop": "particles full"
+    },
+    {
+      "sigma_S_cm": 9e-05,
+      "gel_in_cathode": true,
+      "rel_to_unlimited": 1.0014972971405518,
+      "stop": "particles full"
+    },
+    {
+      "sigma_S_cm": 9e-05,
+      "gel_in_cathode": false,
+      "rel_to_unlimited": 1.0,
+      "stop": "particles full"
+    },
+    {
+      "sigma_S_cm": 0.0002,
+      "gel_in_cathode": true,
+      "rel_to_unlimited": 1.0,
+      "stop": "particles full"
+    },
+    {
+      "sigma_S_cm": 0.0002,
+      "gel_in_cathode": false,
+      "rel_to_unlimited": 1.0,
+      "stop": "particles full"
+    },
+    {
+      "sigma_S_cm": 0.0005,
+      "gel_in_cathode": true,
+      "rel_to_unlimited": 1.0,
+      "stop": "particles full"
+    },
+    {
+      "sigma_S_cm": 0.0005,
+      "gel_in_cathode": false,
+      "rel_to_unlimited": 1.0,
+      "stop": "particles full"
+    },
+    {
+      "sigma_S_cm": 0.00063,
+      "gel_in_cathode": true,
+      "rel_to_unlimited": 1.0,
+      "stop": "particles full"
+    },
+    {
+      "sigma_S_cm": 0.00063,
+      "gel_in_cathode": false,
+      "rel_to_unlimited": 1.0,
+      "stop": "particles full"
+    }
+  ]
+}
