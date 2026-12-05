@@ -57,6 +57,18 @@ measured 0.4–19 µS/cm early in the project and 0.2–0.5 mS/cm later. **How c
    means side reactions), the clamping pressure differed between cells, and the gel was not spread evenly. The model
    does not include any of these.
 
+8. **How much rests on D ∝ σ.** Letting the salt diffusivity follow D = D_ref (σ/σ_ref)^α (`scripts/d_exponent.py`;
+   1C, 2 mAh/cm², 20 µm) gives σ₉₀ = 0.04, 0.05, 0.50 and 1.55 mS/cm for α = 0, 0.5, 1 and 1.5. The answer is a switch,
+   not a slope: when D falls more slowly than σ (α ≤ 0.5) the salt never runs out and only the ohmic limit, 0.04–0.05
+   mS/cm, remains; when it falls as fast or faster (α ≥ 1) salt depletion sets a ten- to thirty-fold stricter limit.
+   So measuring D (or t₊) in the real gel is the single most useful experiment for this question.
+
+9. **Lithium inventory.** The model has no lithium loss, but a simple count shows what an anode-free cell needs: with
+   no excess lithium, capacity after n cycles is CE^n, so keeping 80 % after 100 cycles needs CE ≥ 99.78 % (99.93 % for
+   300 cycles). At CE = 99 % the cell reaches 80 % after 22 cycles; at the ~75 % first-cycle efficiency of my lab cells it
+   would lose a quarter of its capacity in the first cycle. For the anode-free design the gel's effect on coulombic
+   efficiency matters more than its conductivity.
+
 ![rates](figures/fig2_rates.png)
 ![what limits](figures/fig6_what_limits.png)
 ![scenarios](figures/fig3_scenarios.png)
@@ -93,9 +105,9 @@ repeated with finer steps. Runs whose first time step already finds no current d
 
 ## Limits
 
-* **Gel transport is reduced to two numbers.** Salt diffusivity is assumed to fall in proportion to conductivity
-  (D_gel = D_ref σ_gel/σ_ref). If a gel keeps its salt mobile while losing conductivity, the requirements above are too strict;
-  measuring D (e.g. restricted diffusion) and t₊ in the real gel would remove this assumption.
+* **Gel transport is reduced to two numbers.** Salt diffusivity is tied to conductivity,
+  D_gel = D_ref (σ_gel/σ_ref)^α, with α = 1 in the main results; result 8 shows how the conclusions change with α.
+  Measuring D (e.g. restricted diffusion) and t₊ in the real gel would remove this assumption.
 * One NMC811 data set (Chen et al. 2020), extended above x = 0.95 by an ideal-solution term. This tail decides where slow
   discharges end (particles fill to x ≈ 1, hence 1.06 × nominal at C/10); capacities are therefore given relative to the same
   cell with a non-limiting electrolyte, which removes most of this dependence.
@@ -108,11 +120,13 @@ repeated with finer steps. Runs whose first time step already finds no current d
 
 ```bash
 pip install -r requirements.txt
-pytest -q                       # 8 checks, ~15 s
+pytest -q                       # 9 checks, ~15 s
 python scripts/validate.py      # validation numbers and figure
 python scripts/study.py         # 374 simulations, ~30 min on 2 cores
 python scripts/figures.py
 python scripts/ohmic_only.py    # control: salt diffusivity kept at the liquid value
+python scripts/d_exponent.py    # sigma90 for D ~ sigma^alpha, alpha = 0...1.5 (~5 min)
+python scripts/compare_gpe24.py  # model vs. lab cells GPE24
 ```
 
 ## References
