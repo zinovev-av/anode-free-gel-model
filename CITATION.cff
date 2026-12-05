@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "How conductive must a gel electrolyte be? A from-scratch P2D model of an anode-free cell"
+abstract: >-
+  A pseudo-two-dimensional (Doyle-Fuller-Newman type) model of an anode-free Cu|gel|NMC811 cell written
+  from scratch in Python, validated against analytical solutions (spherical diffusion, Newman porous-electrode
+  resistance, Sand time), used to map discharge and charge capacity against gel conductivity and thickness.
+authors:
+  - family-names: Zinovev
+    given-names: Aleksandr
+license: MIT
+keywords:
+  - anode-free lithium metal battery
+  - gel polymer electrolyte
+  - porous electrode theory
+  - Doyle-Fuller-Newman model
+  - concentration polarisation
+version: 1.0.0
+date-released: 2026-12-05
